@@ -181,3 +181,14 @@ assert_equals(computedRole, expectedRole, el.outerHTML);
 ```
 
 **Note**: This section is mostly informative. Besides including `aria-utils.js` in your test file’s `<script>` block, you won’t be interacting much with ARIA utils unless new global functionality is needed to support test authoring.
+
+### Test Authoring & Best Practices
+
+After machine setup (see “Getting Started” above), the general process for writing accessibility tests:
+* [Create a new Interop Accessibility issue](https://github.com/web-platform-tests/interop-accessibility/issues/new/choose), or assign yourself an existing issue (e.g., from [ARIA](https://github.com/w3c/aria), [Accessibility Interop](https://github.com/web-platform-tests/interop-accessibility) repos). For existing issues, we suggest starting with issues tagged “good first issue”
+* Determine where the accessibility test file should reside (see “WPT Accessibility Directories” section)
+* After writing the test, submit a pull request (PR)
+* Address feedback from others and iterate on the test
+* Once approved, merge PR.
+
+Below is example HTML scaffolding that can be used as a template for new test files:
