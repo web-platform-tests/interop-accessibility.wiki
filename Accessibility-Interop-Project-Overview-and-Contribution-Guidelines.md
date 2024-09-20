@@ -287,7 +287,7 @@ The following are common error messages when running tests locally:
 
 * “**Selector passed in `verify…()` should match at least one element**” - This error will occur if you use an invalid or non-existent class name in your test. Verify that the spelling of the class in your test matches the spelling of the selector in your JavaScript.
 
-* “**Action get_computed_label/get_computed_role failed**” - This is usually a result of malformed HTML. Ensure that the HTML markup is valid, well-formed, elements are nested appropriately, start/end tags are used (where required). Performing HTML validation is strongly recommended.
+* “**Action get_computed_label/get_computed_role failed**” - This is usually a result of malformed HTML. Ensure that the HTML markup is valid, well-formed, elements are nested appropriately and start/end tags are used (where required). Performing HTML validation is strongly recommended.
 
 * “**Expected (object) null but got…**” - This error can occur if the test contains malformed data attributes. Ensure that all `aria-utils.js` `data-*` attributes are expected values and spelled correctly, namely: `data-testname`, `data-expectedlabel`, `data-expectedrole`.
 
