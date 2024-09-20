@@ -188,7 +188,7 @@ After machine setup (see “Getting Started” above), the general process for w
 * Determine where the accessibility test file should reside (see “WPT Accessibility Directories” section)
 * After writing the test, submit a pull request (PR)
 * Address feedback from others and iterate on the test
-* Once approved, merge PR.
+* Once approved, merge PR
 
 Below is example HTML scaffolding that can be used as a template for new test files:
 
