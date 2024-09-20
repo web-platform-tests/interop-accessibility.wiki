@@ -147,8 +147,7 @@ Fortunately, we have ARIA helper functions available in [wpt/wai-aria/scripts/ar
  /*
   Tests computed ROLE of all elements matching selector
   against the string value of their data-expectedrole attribute.
-
-  …
+ */
 
   verifyRolesBySelector: function(selector, roleTestNamePrefix) {
     const els = document.querySelectorAll(selector);
