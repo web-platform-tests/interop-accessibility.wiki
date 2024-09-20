@@ -236,8 +236,8 @@ Some helpful tips to streamline test authoring and ensure test consistency acros
 * Alphabetize tests where possible, and/or provide structure via heading tags (e.g., `<h2>`) to better organize tests
 * Ensure that test names supplied via `data-testname` are globally unique within the WPT Project. Generally, more descriptive (and verbose) test names are preferred
 * Ensure `id`s when referencing elements are unique (e.g., `<span id=”s7”>`)
-* Links without a destination can use a href value of “#”, e.g., `<a href=”#”>`
-* Images without a URL source can use a src value of `src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==`
+* Links without a destination can use an `href` value of “#”, e.g., `<a href=”#”>`
+* Images without a URL source can use a `src` value of `src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==`
 * For PRs
     * PRs should use descriptive names, e.g., “display: contents accessibility tests” 
     * Ensure all PR checks have passed which includes a lint check, e.g.,
