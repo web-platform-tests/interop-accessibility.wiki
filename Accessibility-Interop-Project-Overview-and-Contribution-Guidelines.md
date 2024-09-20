@@ -311,7 +311,10 @@ A: This is being explored as a priority for 2024 accessibility interop work. Dis
 A: Please check with Accessibility Interop members (mainly [James Craig (@cookiecrook)](https://github.com/cookiecrook) to ensure it’s appropriately located.
 
 ### Q: Do I need to run tests locally since tests pushed to the WPT repo are executed automatically and results subsequently published to the WPT reporting dashboard (wpt.fyi)?
-A: Yes, always run tests locally for several reasons: it reduces CI resource usage, allows you to see diffs between local and CI results and allows instant test execution without pushing commits. 
+A: Yes, always run tests locally for several reasons: 
+* it reduces CI resource usage
+* allows you to see diffs between local and CI execution results
+* allows instant test execution without pushing commits
 
 ### Q: I’m writing a test and getting a CLI error. How can I troubleshoot it?
 A: See “Writing WPT Accessibility Tests - Troubleshooting” section.
