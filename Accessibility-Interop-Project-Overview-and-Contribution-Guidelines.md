@@ -48,5 +48,27 @@ By empowering web developers to make the web more interoperable, we achieve nume
 
 At a high level, platform accessibility APIs expose browser-generated accessibility information about user interfaces (UI). This metadata (e.g., role, name, state) is then relayed to users of assistive technologies to understand the purpose and structure of UI: 
 
+![web automation stack](https://github.com/user-attachments/assets/ae5fa7c2-aa3a-49da-aa5b-7fad3cdcaf70)
+Source: https://github.com/w3c/aria/blob/main/documentation/tests.md
+
+Browser engines have internal, engine-specific tests however, WPT facilitates cross-browser testing via WebDriver.
+
+### WebDriver & Accessibility Introspection
+
+We’re able to write JavaScript-based tests to test accessibility-focused [web platform features](https://html-now.github.io/) using the WPT infrastructure which includes:
+* [testharness.js](https://wpt-docs.readthedocs.io/en/latest/_writing-tests/testharness-api.html) - WPT library/framework for writing tests.
+* [testdriver.js](https://web-platform-tests.org/writing-tests/testdriver.html) - WPT library for test automation (e.g., simulating a keypress).
+* [WebDriver](https://www.w3.org/TR/webdriver2/) - Specification that codifies platform-independent browser remote control and in particular enables automated testing. WebDriver implementations across browsers:
+    * [Safari WebDriver](https://developer.apple.com/documentation/webkit/about_webdriver_for_safari)
+    * [Firefox WebDriver](https://firefox-source-docs.mozilla.org/testing/geckodriver/index.html)
+    * [Chrome WebDriver](https://developer.chrome.com/docs/chromedriver)
+
+At present, WebDriver supports the following accessors for querying accessibility object properties:
+[Get Computed Label](https://www.w3.org/TR/webdriver2/#get-computed-label) - Returns an element’s [accessible name](https://www.w3.org/TR/accname-1.1/#dfn-accessible-name). 
+[Get Computed Role](https://www.w3.org/TR/webdriver2/#get-computed-role) - Returns an element’s [WAI-ARIA role](https://w3c.github.io/aria/#introroles).
+
+**Note**: See also [web-platform-tests.org](http://web-platform-tests.org/) for additional function documentation on [get_computed_label()](https://web-platform-tests.org/writing-tests/testdriver.html#test_driver.get_computed_label) and [get_computed_role()](https://web-platform-tests.org/writing-tests/testdriver.html#test_driver.get_computed_role).
+
+As part of the [2024 accessibility interop investigation](https://github.com/web-platform-tests/interop-accessibility/issues/90), additional accessibility accessors are being explored to query more than label/role for an accessible node.
 
 
