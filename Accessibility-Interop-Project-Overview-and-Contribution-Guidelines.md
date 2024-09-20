@@ -85,3 +85,49 @@ WPT contains tests for many web features/technologies and there is no single “
 | [/html-aam](https://github.com/web-platform-tests/wpt/tree/master/html-aam)           | [HTML Accessibility API Mappings](https://www.w3.org/TR/html-aam-1.0/)
 | [/svg-aam](https://github.com/web-platform-tests/wpt/tree/master/svg-aam)             | [SVG Accessibility API Mappings](https://www.w3.org/TR/svg-aam-1.0/)                                                                                                                                                                                      |
 | [/wai-aria](https://github.com/web-platform-tests/wpt/tree/master/wai-aria)           | [ARIA](https://www.w3.org/TR/wai-aria-1.2/), includes ARIA roles/states/properties. Here, you’ll also find useful ARIA utilities when writing tests (see [wpt/wai-aria/scripts](https://github.com/web-platform-tests/wpt/tree/master/wai-aria/scripts)). |
+
+## Writing WPT Accessibility Tests 
+
+### Getting Started
+
+See machine setup steps for [Running WPT Tests for ARIA and Related Specs](https://github.com/w3c/aria/blob/main/documentation/wpt.md).
+
+### Example Test File Structure
+
+Accessibility tests are simply HTML files with some data attributes that provide hooks for WPT test execution and reporting. 
+
+As an example, here’s an excerpt from the button roles test ([wpt/wai-aria/role/button-role.html](https://github.com/web-platform-tests/wpt/blob/master/wai-aria/role/button-roles.html)):
+
+```html
+<!doctype html>
+<html>
+<head>
+  <title>Button-related Role Verification Tests</title>
+  <script src="/resources/testharness.js"></script>
+  <script src="/resources/testharnessreport.js"></script>
+  <script src="/resources/testdriver.js"></script>
+  <script src="/resources/testdriver-vendor.js"></script>
+  <script src="/resources/testdriver-actions.js"></script>
+  <script src="/wai-aria/scripts/aria-utils.js"></script>
+</head>
+<body>
+
+<p>Tests <a href="https://w3c.github.io/aria/#button">button</a> and related roles.</p>
+
+<div role="button" aria-haspopup="false" data-testname="button aria-haspopup false" data-expectedrole="button" class="ex"></div>
+…
+
+<script>
+AriaUtils.verifyRolesBySelector(".ex");
+</script>
+
+</body>
+</html>
+```
+
+Notable callouts:
+* The `<title>` tag serves as the page title. Usually, this is the name of the test, e.g., “Button-related Role Verification Tests”.
+* The `<script>` tags in the <head> import external WPT scripts required for test execution.
+* The actual test declaration, e.g., in the example above, we have a `<div role=”button”>` that we’re asserting has a “button” role. Specifically, note the `data-expectedrole` attribute used to assert what we’re looking for, and the `data-testname` attribute that serves as a test descriptor.
+* The `<script>` block at the bottom of the `<body>` tag references a helpful function. Here, we’re using the ARIA utility `verifyRolesBySelector()` function on all elements matching the `.ex` selector to verify their role. 
+
