@@ -279,3 +279,48 @@ For example, the following browser-specific commands run the existing [comp_labe
 
 2. **Pushing commits to the WPT remote repository** - Push a commit to your test branch and view the test results using the PR checks (such as the pull request’s “Checks” tab under “wpt.fyi” checks). For example:
 ![WPT test PR check page](https://github.com/user-attachments/assets/1be10329-3fb0-44f7-84ca-185d3a046751)
+
+### Troubleshooting
+
+The following are common error messages when running tests locally:
+
+* “**Duplicate test names**” - Ensure every `data-testname` attribute has a globally unique description of the test.
+
+* “**Selector passed in `verify…()` should match at least one element**” - This error will occur if you use an invalid or non-existent class name in your `AriaUtils` method. Verify that the spelling of the class in your test matches the spelling of the selector in your JavaScript.
+
+* “**Action get_computed_label/get_computed_role failed**” - This is usually a result of malformed HTML. Ensure that the HTML markup is valid, well-formed, elements are nested appropriately, start/end tags are used (where required). Performing HTML validation is strongly recommended.
+
+* “**Expected (object) null but got…**” - This error can occur if the test contains malformed data attributes. Ensure that all ARIA utils `data-*` attributes are expected values and spelled correctly, namely: `data-testname`, `data-expectedlabel`, `data-expectedrole`.
+
+## FAQs
+
+### Q: How can I contribute? Where can I find open tests or the current test backlog?
+A: Accessibility interop work relies on contributions from individuals and browser vendors. Your support is needed and welcome!
+
+From the Accessibility Interop repo:
+
+> If you're interested in contributing or learning more, start by reviewing the [open issues list](https://github.com/web-platform-tests/interop-accessibility/issues), or reviewing an [open pull request](https://github.com/search?q=repo%3Aweb-platform-tests%2Fwpt+is%3Aopen+label%3Awai-aria%2Caccname%2Chtml-aam%2Cgraphics-aria%2Cgraphics-aam%2Cgraphics-aria%2Cdpub-aam%2Cdpub-aria%2Csvg-aam%2Csvg-aria&type=pullrequests).
+
+### Q: What aspects of accessibility interoperability are currently testable with WPT?
+A: WPT uses [WebDriver](https://web-platform-tests.org/writing-tests/testdriver.html#accessibility) for querying accessibility information about DOM elements. At present, this is limited to an element’s label or role (see “WebDriver & Accessibility Introspection” section).
+
+### Q: Besides role and label, when will other WebDriver accessibility accessors be available?
+A: This is being explored as a priority for 2024 accessibility interop work. Discussion on this can be found in [AOM #203](https://github.com/WICG/aom/issues/203).
+
+### Q: I’m writing a test for which there are no existing related tests. Where do I put it?
+A: Please check with Accessibility Interop members (mainly @cookiecrook) to ensure it’s appropriately located.
+
+### Q: Do I need to run tests locally since tests pushed to the WPT repo are executed automatically and results subsequently published to the WPT reporting dashboard (wpt.fyi)?
+A: Yes, always run tests locally for several reasons: it reduces CI resource usage, allows you to see diffs between local and CI results and allows instant test execution without pushing commits. 
+
+### Q: I’m writing a test and getting a CLI error. How can I troubleshoot it?
+A: See “Writing WPT Accessibility Tests - Troubleshooting” section.
+
+### Q: I need to test something that isn’t available via [aria-utils.js](https://github.com/web-platform-tests/wpt/blob/5eb6b3d7a654da66d75e849684c0100e346ad500/wai-aria/scripts/aria-utils.js). What should I do?
+A: There may be instances where a test requires additional test-specific logic unavailable in ARIA utils (e.g., a function that walks a DOM tree and verifies a property for an element’s ancestors). As done across other WPT work, this extra functionality can be added directly in the file’s <script>. If you think the functionality should be made available as a global utility, please raise an issue or reach out to an Accessibility Interop member. 
+
+### Q: Accessibility interop work seems to focus on assistive technology accessibility. What about testing other aspects of web accessibility, e.g., the visual or keyboard experience? 
+A: The group is currently investigating keyboard accessibility testing as part of [interop-accessibility #101](https://github.com/web-platform-tests/interop-accessibility/issues/101). If you have additional ideas to expand testing coverage, [please let us know](https://github.com/web-platform-tests/interop-accessibility/issues/new/choose)!
+
+### Q: Besides `assert_true()` and `assert_false()`, what other assert functions does WPT provide?
+A: See web-platform-test.org’s [testharness.js page on “Assert” functions](https://web-platform-tests.org/writing-tests/testharness-api.html#assert-functions).
