@@ -141,4 +141,43 @@ Returning to our button example above, let’s look at this test:
 
 It would be cumbersome to write WebDriver accessibility accessor functions for every HTML test file. To simplify testing efforts, what we want to do is write HTML markup, provide a test name (via `data-testname`) and assert some accessibility information about the DOM element (e.g., WebDriver `get_computed_role()` returns "button" for this example test). 
 
+Fortunately, we have ARIA helper functions available in [wpt/wai-aria/scripts/aria-utils.js](https://github.com/web-platform-tests/wpt/blob/master/wai-aria/scripts/aria-utils.js). Our button test uses `verifyRolesBySelector()` from ARIA utils:
 
+```js
+ /*
+  Tests computed ROLE of all elements matching selector
+  against the string value of their data-expectedrole attribute.
+
+  …
+
+  verifyRolesBySelector: function(selector, roleTestNamePrefix) {
+    const els = document.querySelectorAll(selector);
+    if (!els.length) {
+      throw `Selector passed in verifyRolesBySelector("${selector}") should match at least one element.`;
+    }
+    for (const el of els) {
+      let role = el.getAttribute("data-expectedrole");
+      let testName = el.getAttribute("data-testname") || role; // data-testname optional if role is unique per test file
+      if (typeof roleTestNamePrefix !== "undefined") {
+        testName = roleTestNamePrefix + testName;
+      }
+      promise_test(async t => {
+        const expectedRole = el.getAttribute("data-expectedrole");
+        const computedRole = await test_driver.get_computed_role(el);
+        assert_equals(computedRole, expectedRole, el.outerHTML);
+      }, `${testName}`);
+    }
+  }
+```
+
+Notable callouts:
+* We don’t need to call the Webdriver accessibility accessors (i.e., `get_computed_role()`, `get_computed_label()`) in this test because it happens within `verifyRolesBySelector()` here: 
+```js
+const computedRole = await test_driver.get_computed_role(el);
+```
+* For each of our tests, the ARIA utility functions use a [Promise test](https://web-platform-tests.org/writing-tests/testharness-api.html#promise-tests) which is a method of reliably executing code in an asynchronous manner. The important thing to note here is the assertion:
+```js
+assert_equals(computedRole, expectedRole, el.outerHTML);
+```
+
+**Note**: This section is mostly informative. Besides including `aria-utils.js` in your test file’s `<script>` block, you won’t be interacting much with ARIA utils unless new global functionality is needed to support test authoring.
