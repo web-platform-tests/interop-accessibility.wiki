@@ -171,7 +171,7 @@ Fortunately, we have ARIA helper functions available in [wpt/wai-aria/scripts/ar
 ```
 
 Notable callouts:
-* We don’t need to call the Webdriver accessibility accessors (i.e., `get_computed_role()`, `get_computed_label()`) in this test because it happens within `verifyRolesBySelector()` here: 
+* We don’t need to call the WebDriver accessibility accessors (i.e., `get_computed_role()`, `get_computed_label()`) in this test because it happens within `verifyRolesBySelector()` here: 
 ```js
 const computedRole = await test_driver.get_computed_role(el);
 ```
