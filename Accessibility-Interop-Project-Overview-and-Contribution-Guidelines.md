@@ -308,7 +308,7 @@ A: WPT uses [WebDriver](https://web-platform-tests.org/writing-tests/testdriver.
 A: This is being explored as a priority for 2024 accessibility interop work. Discussion on this can be found in [AOM #203](https://github.com/WICG/aom/issues/203).
 
 ### Q: I’m writing a test for which there are no existing related tests. Where do I put it?
-A: Please check with Accessibility Interop members (mainly @cookiecrook) to ensure it’s appropriately located.
+A: Please check with Accessibility Interop members (mainly [Simon Pieters (@cookiecrook)](https://github.com/cookiecrook)) to ensure it’s appropriately located.
 
 ### Q: Do I need to run tests locally since tests pushed to the WPT repo are executed automatically and results subsequently published to the WPT reporting dashboard (wpt.fyi)?
 A: Yes, always run tests locally for several reasons: it reduces CI resource usage, allows you to see diffs between local and CI results and allows instant test execution without pushing commits. 
