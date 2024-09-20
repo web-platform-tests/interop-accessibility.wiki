@@ -213,12 +213,13 @@ Below is example HTML scaffolding that can be used as a template for new test fi
   -->
   <script>
   <!-- 
-     ARIA Utils you may need which is usually one or more of the following:
+    /* 
+    ARIA Utils you may need which is usually one or more of the following:
 
      AriaUtils.verifyLabelsBySelector(".ex-label");
      AriaUtils.verifyRolesBySelector(".ex-role");
      AriaUtils.verifyGenericRolesBySelector(".ex-generic"); 
-  -->
+     */
   </script>
 </body>
 </html>
