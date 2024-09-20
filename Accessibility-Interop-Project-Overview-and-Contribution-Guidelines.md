@@ -240,7 +240,7 @@ Some helpful tips to streamline test authoring and ensure test consistency acros
 * Images without a URL source can use a `src` value of `src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==`
 * For PRs
     * PRs should use descriptive names, e.g., “display: contents accessibility tests” 
-    * Ensure all PR checks have passed which includes a lint check, e.g.,
+    * Ensure all PR checks have passed which includes a lint check, e.g.,:
 ![All pull request checks have passed](https://github.com/user-attachments/assets/af24404f-986b-4df0-96a9-7c5ea4a84da9)
 
 It’s strongly encouraged to take a look at past accessibility tests (see “WPT Accessibility Directories” section) to familiarize yourself with existing tests, testing approaches, test file structure and general inspiration!
