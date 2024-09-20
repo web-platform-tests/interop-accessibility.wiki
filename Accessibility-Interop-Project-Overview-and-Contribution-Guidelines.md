@@ -212,7 +212,6 @@ Below is example HTML scaffolding that can be used as a template for new test fi
      YOUR TESTS GO HERE 
   -->
   <script>
-  <!-- 
     /* 
     ARIA Utils you may need which is usually one or more of the following:
 
