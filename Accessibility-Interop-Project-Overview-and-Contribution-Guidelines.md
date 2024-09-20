@@ -254,7 +254,7 @@ Please see below for a high-level overview of WPT and how tests interact with th
 
 Tests are executed in two ways:
 1. **Running WPT tests locally** - Tests are executed in your terminal using the following [wpt command](https://github.com/web-platform-tests/wpt?tab=readme-ov-file#command-line-tools):
-```html
+```bash
 ./wpt run --log-mach-level debug --log-mach - --webdriver-arg="--diagnose" <BROWSER> <FILE PATH>
 ```
 
