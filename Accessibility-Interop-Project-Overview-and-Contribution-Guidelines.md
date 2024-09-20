@@ -192,3 +192,85 @@ After machine setup (see “Getting Started” above), the general process for w
 * Once approved, merge PR.
 
 Below is example HTML scaffolding that can be used as a template for new test files:
+
+```html
+<!doctype html>
+<html>
+<head>
+  <title>MY TEST NAME</title>
+  <script src="/resources/testharness.js"></script>
+  <script src="/resources/testharnessreport.js"></script>
+  <script src="/resources/testdriver.js"></script>
+  <script src="/resources/testdriver-vendor.js"></script>
+  <script src="/resources/testdriver-actions.js"></script>
+  <script src="/wai-aria/scripts/aria-utils.js"></script>
+</head>
+<body>
+  <h1>MY TEST NAME</h1>
+  <p>Tests <a href="W3C-Spec-Link">W3C SPEC HERE</a> AND SOME ADDITIONAL CONTEXT HERE.</p>
+
+  <!-- 
+     YOUR TESTS GO HERE 
+  -->
+  <script>
+  <!-- 
+     ARIA Utils you may need which is usually one or more of the following:
+
+     AriaUtils.verifyLabelsBySelector(".ex-label");
+     AriaUtils.verifyRolesBySelector(".ex-role");
+     AriaUtils.verifyGenericRolesBySelector(".ex-generic"); 
+  -->
+  </script>
+</body>
+</html>
+```
+
+Some helpful tips to streamline test authoring and ensure test consistency across accessibility interoperability work:
+* Validate HTML such as with the [W3C’s Markup Validation Service](https://validator.w3.org/)
+* Always run tests locally (see “Test Execution” section)
+* Provide links to relevant parts of a specification or standard being tested
+* Provide comments for related/open issues as needed, e.g.,
+```html
+<!-- Embedded controls tested in ./comp_embedded_control.html -->
+```
+Name your HTML file descriptively, e.g., `aria-hidden-tested-via-label.html`
+* Alphabetize tests where possible, and/or provide structure via heading tags (e.g., `<h2>`) to better organize tests
+* Ensure that test names supplied via `data-testname` are globally unique within the WPT Project. Generally, more descriptive (and verbose) test names are preferred
+* Ensure ids for references element are unique (e.g., `<span id=”s7”>`)
+* Links without a destination can use a href value of “#”, e.g., `<a href=”#”>`
+* Images without a URL source can use a src value of `src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==`
+* For PRs
+    * PRs should use descriptive names, e.g., “display: contents accessibility tests” 
+    * Ensure all PR checks have passed which includes a lint check, e.g.,
+![All pull request checks have passed](https://github.com/user-attachments/assets/af24404f-986b-4df0-96a9-7c5ea4a84da9)
+
+It’s strongly encouraged to take a look at past accessibility tests (see “WPT Accessibility Directories” section) to familiarize yourself with existing tests, testing approaches, test file structure and general inspiration!
+
+### Test Execution & Viewing Results
+
+WPT supports a robust continuous integration (CI) environment maintained by W3 members. This means that tests pushed to the WPT repo are automatically run and published to the live [WPT dashboard](https://wpt.fyi/) so results can be seen in real-time across the latest, publicly released browser engines.
+
+Please see below for a high-level overview of WPT and how tests interact with the WPT infrastructure:
+![WPT infrastructure overview](https://github.com/user-attachments/assets/b38860b8-f7ed-40cb-8f17-f8d47cabeac4)
+
+Tests are executed in two ways:
+1. **Running WPT tests locally** - Tests are executed in your terminal using the following [wpt command](https://github.com/web-platform-tests/wpt?tab=readme-ov-file#command-line-tools):
+```html
+./wpt run --log-mach-level debug --log-mach - --webdriver-arg="--diagnose" <BROWSER> <FILE PATH>
+```
+
+For example, the following browser-specific commands run the existing [comp_label.html](https://github.com/web-platform-tests/wpt/blob/master/accname/name/comp_label.html) test; note the parameters at the end specifying the browser engine to use execution and file path:
+
+**Safari**: 
+```bash
+./wpt run --log-mach-level debug --log-mach - --webdriver-arg="--diagnose" safari /Desktop/wpt/accname/name/comp_label.html
+```
+
+**Chrome**:
+```bash
+./wpt run --log-mach-level debug --log-mach - --webdriver-arg="--diagnose" chrome /Desktop/wpt/accname/name/comp_label.html
+```
+**Firefox**:
+```bash
+./wpt run --log-mach-level debug --log-mach - --webdriver-arg="--diagnose" firefox /Desktop/wpt/accname/name/comp_label.html
+```
