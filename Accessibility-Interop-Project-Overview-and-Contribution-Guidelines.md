@@ -131,3 +131,14 @@ Notable callouts:
 * The actual test declaration, e.g., in the example above, we have a `<div role=”button”>` that we’re asserting has a “button” role. Specifically, note the `data-expectedrole` attribute used to assert what we’re looking for, and the `data-testname` attribute that serves as a test descriptor.
 * The `<script>` block at the bottom of the `<body>` tag references a helpful function. Here, we’re using the ARIA utility `verifyRolesBySelector()` function on all elements matching the `.ex` selector to verify their role. 
 
+### Promise Tests, Assertions & Accessibility WPT Utilities
+
+Returning to our button example above, let’s look at this test:
+
+```html
+<div role="button" aria-haspopup="false" data-testname="button aria-haspopup false" data-expectedrole="button" class="ex"></div>
+```
+
+It would be cumbersome to write WebDriver accessibility accessor functions for every HTML test file. To simplify testing efforts, what we want to do is write HTML markup, provide a test name (via `data-testname`) and assert some accessibility information about the DOM element (e.g., WebDriver `get_computed_role()` returns "button" for this example test). 
+
+
