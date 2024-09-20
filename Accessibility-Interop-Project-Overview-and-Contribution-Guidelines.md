@@ -274,3 +274,8 @@ For example, the following browser-specific commands run the existing [comp_labe
 ```bash
 ./wpt run --log-mach-level debug --log-mach - --webdriver-arg="--diagnose" firefox /Desktop/wpt/accname/name/comp_label.html
 ```
+
+**Note**: As part of executing WPT tests locally, depending on the browser, you may be prompted within the CLI to download the associated webdriver.
+
+2. **Pushing commits to the WPT remote repository** - Push a commit to your test branch and view the test results using the PR checks (such as the pull request’s “Checks” tab under “wpt.fyi” checks). For example:
+![WPT test PR check page](https://github.com/user-attachments/assets/1be10329-3fb0-44f7-84ca-185d3a046751)
