@@ -44,6 +44,8 @@ By empowering web developers to make the web more interoperable, we achieve nume
 * Preventing regression of accessibility bugs
 * Freeing up time spent on debugging/addressing accessibility during development
 
+To learn more, see [WebKit blog: Improving Web Accessibility with Web Platform Tests](https://webkit.org/blog/15400/improving-web-accessibility-with-web-platform-tests/).
+
 ### Web Automation Stack
 
 At a high level, platform accessibility APIs expose browser-generated accessibility information about user interfaces (UI). This metadata (e.g., role, name, state) is then relayed to users of assistive technologies to understand the purpose and structure of UI: 
