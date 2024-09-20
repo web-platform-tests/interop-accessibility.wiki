@@ -27,8 +27,7 @@ The group usually meets on the first Tuesday of the month to discuss current acc
 
 To participate in the monthly Zoom meetings, please reach out to [Simon Pieters (@zcorpan)](https://github.com/zcorpan).
 
-Related groups:
-* [Accessible Rich Internet Applications (ARIA) Working Group](https://www.w3.org/WAI/ARIA/)
+Related group: [Accessible Rich Internet Applications (ARIA) Working Group](https://www.w3.org/WAI/ARIA/).
 
 ## Accessibility Testing Overview
 
