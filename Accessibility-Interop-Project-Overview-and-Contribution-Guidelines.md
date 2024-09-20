@@ -64,8 +64,8 @@ We’re able to write JavaScript-based tests to test accessibility-focused [web 
     * [Chrome WebDriver](https://developer.chrome.com/docs/chromedriver)
 
 At present, WebDriver supports the following accessors for querying accessibility object properties:
-[Get Computed Label](https://www.w3.org/TR/webdriver2/#get-computed-label) - Returns an element’s [accessible name](https://www.w3.org/TR/accname-1.1/#dfn-accessible-name). 
-[Get Computed Role](https://www.w3.org/TR/webdriver2/#get-computed-role) - Returns an element’s [WAI-ARIA role](https://w3c.github.io/aria/#introroles).
+* [Get Computed Label](https://www.w3.org/TR/webdriver2/#get-computed-label) - Returns an element’s [accessible name](https://www.w3.org/TR/accname-1.1/#dfn-accessible-name). 
+* [Get Computed Role](https://www.w3.org/TR/webdriver2/#get-computed-role) - Returns an element’s [WAI-ARIA role](https://w3c.github.io/aria/#introroles).
 
 **Note**: See also [web-platform-tests.org](http://web-platform-tests.org/) for additional function documentation on [get_computed_label()](https://web-platform-tests.org/writing-tests/testdriver.html#test_driver.get_computed_label) and [get_computed_role()](https://web-platform-tests.org/writing-tests/testdriver.html#test_driver.get_computed_role).
 
