@@ -141,7 +141,7 @@ Returning to our button example above, let’s look at this test:
 
 It would be cumbersome to write WebDriver accessibility accessor functions for every HTML test file. To simplify testing efforts, what we want to do is write HTML markup, provide a test name (via `data-testname`) and assert some accessibility information about the DOM element (e.g., WebDriver `get_computed_role()` returns "button" for this example test). 
 
-Fortunately, we have ARIA helper functions available in [wpt/wai-aria/scripts/aria-utils.js](https://github.com/web-platform-tests/wpt/blob/master/wai-aria/scripts/aria-utils.js). Our button test uses `verifyRolesBySelector()` from ARIA utils:
+Fortunately, we have ARIA helper functions available in [wpt/wai-aria/scripts/aria-utils.js](https://github.com/web-platform-tests/wpt/blob/master/wai-aria/scripts/aria-utils.js). Our button test uses `verifyRolesBySelector()` from `aria-utils.js`:
 
 ```js
  /*
@@ -179,7 +179,7 @@ const computedRole = await test_driver.get_computed_role(el);
 assert_equals(computedRole, expectedRole, el.outerHTML);
 ```
 
-**Note**: This section is mostly informative. Besides including `aria-utils.js` in your test file’s `<script>` block, you won’t be interacting much with ARIA utils unless new global functionality is needed to support test authoring.
+**Note**: This section is mostly informative. Besides including `aria-utils.js` in your test file’s `<script>` block, you won’t be interacting much with `aria-utils.js` unless new global functionality is needed to support test authoring.
 
 ### Test Authoring & Best Practices
 
@@ -285,11 +285,11 @@ The following are common error messages when running tests locally:
 
 * “**Duplicate test names**” - Ensure every `data-testname` attribute has a globally unique description of the test.
 
-* “**Selector passed in `verify…()` should match at least one element**” - This error will occur if you use an invalid or non-existent class name in your `AriaUtils` method. Verify that the spelling of the class in your test matches the spelling of the selector in your JavaScript.
+* “**Selector passed in `verify…()` should match at least one element**” - This error will occur if you use an invalid or non-existent class name in your `aria-utils.js` method. Verify that the spelling of the class in your test matches the spelling of the selector in your JavaScript.
 
 * “**Action get_computed_label/get_computed_role failed**” - This is usually a result of malformed HTML. Ensure that the HTML markup is valid, well-formed, elements are nested appropriately, start/end tags are used (where required). Performing HTML validation is strongly recommended.
 
-* “**Expected (object) null but got…**” - This error can occur if the test contains malformed data attributes. Ensure that all ARIA utils `data-*` attributes are expected values and spelled correctly, namely: `data-testname`, `data-expectedlabel`, `data-expectedrole`.
+* “**Expected (object) null but got…**” - This error can occur if the test contains malformed data attributes. Ensure that all `aria-utils.js` `data-*` attributes are expected values and spelled correctly, namely: `data-testname`, `data-expectedlabel`, `data-expectedrole`.
 
 ## FAQs
 
@@ -316,7 +316,7 @@ A: Yes, always run tests locally for several reasons: it reduces CI resource usa
 A: See “Writing WPT Accessibility Tests - Troubleshooting” section.
 
 ### Q: I need to test something that isn’t available via [aria-utils.js](https://github.com/web-platform-tests/wpt/blob/5eb6b3d7a654da66d75e849684c0100e346ad500/wai-aria/scripts/aria-utils.js). What should I do?
-A: There may be instances where a test requires additional test-specific logic unavailable in ARIA utils (e.g., a function that walks a DOM tree and verifies a property for an element’s ancestors). As done across other WPT work, this extra functionality can be added directly in the file’s <script>. If you think the functionality should be made available as a global utility, please raise an issue or reach out to an Accessibility Interop member. 
+A: There may be instances where a test requires additional test-specific logic unavailable in `aria-utils.js` (e.g., a function that walks a DOM tree and verifies a property for an element’s ancestors). As done across other WPT work, this extra functionality can be added directly in the file’s <script>. If you think the functionality should be made available as a global utility, please raise an issue or reach out to an Accessibility Interop member. 
 
 ### Q: Accessibility interop work seems to focus on assistive technology accessibility. What about testing other aspects of web accessibility, e.g., the visual or keyboard experience? 
 A: The group is currently investigating keyboard accessibility testing as part of [interop-accessibility #101](https://github.com/web-platform-tests/interop-accessibility/issues/101). If you have additional ideas to expand testing coverage, [please let us know](https://github.com/web-platform-tests/interop-accessibility/issues/new/choose)!
