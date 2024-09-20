@@ -285,7 +285,7 @@ The following are common error messages when running tests locally:
 
 * “**Duplicate test names**” - Ensure every `data-testname` attribute has a globally unique description of the test.
 
-* “**Selector passed in `verify…()` should match at least one element**” - This error will occur if you use an invalid or non-existent class name in your `aria-utils.js` method. Verify that the spelling of the class in your test matches the spelling of the selector in your JavaScript.
+* “**Selector passed in `verify…()` should match at least one element**” - This error will occur if you use an invalid or non-existent class name in your test. Verify that the spelling of the class in your test matches the spelling of the selector in your JavaScript.
 
 * “**Action get_computed_label/get_computed_role failed**” - This is usually a result of malformed HTML. Ensure that the HTML markup is valid, well-formed, elements are nested appropriately, start/end tags are used (where required). Performing HTML validation is strongly recommended.
 
