@@ -232,7 +232,7 @@ Some helpful tips to streamline test authoring and ensure test consistency acros
 ```html
 <!-- Embedded controls tested in ./comp_embedded_control.html -->
 ```
-Name your HTML file descriptively, e.g., `aria-hidden-tested-via-label.html`
+* Name your HTML file descriptively, e.g., `aria-hidden-tested-via-label.html`
 * Alphabetize tests where possible, and/or provide structure via heading tags (e.g., `<h2>`) to better organize tests
 * Ensure that test names supplied via `data-testname` are globally unique within the WPT Project. Generally, more descriptive (and verbose) test names are preferred
 * Ensure ids for references element are unique (e.g., `<span id=”s7”>`)
