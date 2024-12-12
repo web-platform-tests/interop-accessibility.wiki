@@ -182,7 +182,7 @@ assert_equals(computedRole, expectedRole, el.outerHTML);
 
 **Note**: This section is mostly informative. Besides including `aria-utils.js` in your test file’s `<script>` block, you won’t be interacting much with `aria-utils.js` unless new global functionality is needed to support test authoring.
 
-### Test Authoring & Best Practices
+## Test Authoring & Best Practices
 
 After machine setup (see “Getting Started” above), the general process for writing accessibility tests:
 * [Create a new Interop Accessibility issue](https://github.com/web-platform-tests/interop-accessibility/issues/new/choose), or assign yourself an existing issue (e.g., from [ARIA](https://github.com/w3c/aria), [Accessibility Interop](https://github.com/web-platform-tests/interop-accessibility) repos). For existing issues, we suggest starting with issues tagged “good first issue”
@@ -246,7 +246,7 @@ Some helpful tips to streamline test authoring and ensure test consistency acros
 
 It’s strongly encouraged to take a look at past accessibility tests (see “WPT Accessibility Directories” section) to familiarize yourself with existing tests, testing approaches, test file structure and general inspiration!
 
-### Test Execution & Viewing Results
+## Test Execution & Viewing Results
 
 WPT supports a robust continuous integration (CI) environment maintained by W3 members. This means that tests pushed to the WPT repo are automatically run and published to the live [WPT dashboard](https://wpt.fyi/) so results can be seen in real-time across the latest, publicly released browser engines.
 
@@ -254,7 +254,8 @@ Please see below for a high-level overview of WPT and how tests interact with th
 ![WPT infrastructure overview](https://github.com/user-attachments/assets/b38860b8-f7ed-40cb-8f17-f8d47cabeac4)
 
 Tests are executed in two ways:
-1. **Running WPT tests locally** - Tests are executed in your terminal using the following [wpt command](https://github.com/web-platform-tests/wpt?tab=readme-ov-file#command-line-tools):
+### 1. Running WPT tests locally
+Tests are executed in your terminal using the following [wpt command](https://github.com/web-platform-tests/wpt?tab=readme-ov-file#command-line-tools):
 ```bash
 ./wpt run --log-mach-level debug --log-mach - --webdriver-arg="--diagnose" <BROWSER> <FILE PATH>
 ```
@@ -277,10 +278,18 @@ For example, the following browser-specific commands run the existing name calcu
 
 **Note**: As part of executing WPT tests locally, depending on the browser, you may be prompted within the CLI to download the associated webdriver.
 
-2. **Pushing commits to the WPT remote repository** - Push a commit to your test branch and view the test results using the PR checks (such as the pull request’s “Checks” tab under “wpt.fyi” checks). For example:
+### 2. Filing a Pull Request (PR) to the WPT remote repository
+Push a commit to your test branch and view the test results using the PR checks (such as the pull request’s “Checks” tab under “wpt.fyi” checks). Select "Latest Results" to see the pass/fail stats for all engines, or "View Comparison" to see before and after results for a single engine. 
 ![WPT test PR check page](https://github.com/user-attachments/assets/1be10329-3fb0-44f7-84ca-185d3a046751)
 
-### Troubleshooting
+If you see generic failures across the board such as this:
+![Chrome. Firefox, and Safari all showing ambiguous 'Error' text](https://github.com/user-attachments/assets/9f9d7aa6-9be6-4492-9775-c48e74a98ed7)
+
+Try enabling the "Show Details" switch for more information... It may be an authoring error in the test file.
+![Details switch on, displaying more meaningful author error: "duplicate test name"](https://github.com/user-attachments/assets/fa74afaf-2dc4-461d-8fdf-33a684759553)
+
+
+## Troubleshooting
 
 The following are common error messages when running tests locally:
 
