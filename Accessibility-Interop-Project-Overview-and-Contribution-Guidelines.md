@@ -236,6 +236,7 @@ Some helpful tips to streamline test authoring and ensure test consistency acros
 * Name your HTML file descriptively, e.g., `aria-hidden-tested-via-label.html`
 * Alphabetize tests where possible, and/or provide structure via heading tags (e.g., `<h2>`) to better organize tests
 * Ensure that test names supplied via `data-testname` are globally unique within the WPT Project. Generally, more descriptive (and verbose) test names are preferred
+  * Test names should match CSS selector syntax when possible.
 * Ensure `id`s when referencing elements are unique (e.g., `<span id=”s7”>`)
 * Links without a destination can use an `href` value of “#”, e.g., `<a href=”#”>`
 * Images without a URL source can use a `src` value of `src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==`
