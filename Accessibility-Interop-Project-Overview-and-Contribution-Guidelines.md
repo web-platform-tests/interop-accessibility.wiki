@@ -239,7 +239,7 @@ Some helpful tips to streamline test authoring and ensure test consistency acros
   * Test names should match CSS selector syntax when possible.
 * Ensure `id`s when referencing elements are unique (e.g., `<span id=”s7”>`)
 * Links without a destination can use an `href` value of “#”, e.g., `<a href=”#”>`
-* Images without a URL source can use a `src` value of `src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==`
+* Images without a URL source can use a `src` value of `src="data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw=="`
 * For PRs
     * PRs should use descriptive names, e.g., “display: contents accessibility tests” 
     * Ensure all PR checks have passed which includes a lint check, e.g.,:
